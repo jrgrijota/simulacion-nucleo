@@ -4,10 +4,10 @@
   'use strict';
   const INI = { U238: [92, 238], C14: [6, 14], F18: [9, 18], Tc99m: [43, 99] };
   const MOD = {
-    a: { s: 'α', n: 'alfa', dZ: -2, dA: -4, d: '2 protones + 2 neutrones', regla: 'Sale un núcleo de helio-4. <b>A baja 4 y Z baja 2</b> (ley de Soddy).' },
-    b: { s: 'β⁻', n: 'beta menos', dZ: 1, dA: 0, d: 'un neutrón pasa a protón', regla: 'Un neutrón pasa a protón y se crea un electrón. <b>A no cambia y Z sube 1</b> (ley de Fajans).' },
+    a: { s: 'α', n: 'alfa', dZ: -2, dA: -4, d: '2 protones + 2 neutrones', regla: 'Sale un núcleo de helio-4. <b>A baja 4 y Z baja 2</b> (1.ª ley de Soddy y Fajans).' },
+    b: { s: 'β⁻', n: 'beta menos', dZ: 1, dA: 0, d: 'un neutrón pasa a protón', regla: 'Un neutrón pasa a protón y se crea un electrón. <b>A no cambia y Z sube 1</b> (2.ª ley de Soddy y Fajans).' },
     p: { s: 'β⁺', n: 'beta más', dZ: -1, dA: 0, d: 'un protón pasa a neutrón', regla: 'Un protón pasa a neutrón y se crea un positrón. <b>A no cambia y Z baja 1</b>.' },
-    g: { s: 'γ', n: 'gamma', dZ: 0, dA: 0, d: 'solo sale energía', regla: 'Sale un fotón de mucha energía. El núcleo se queda con los mismos protones y neutrones: <b>A y Z no cambian</b>.' }
+    g: { s: 'γ', n: 'gamma', dZ: 0, dA: 0, d: 'sale un fotón', regla: 'Sale un fotón de mucha energía, radiación como la luz pero mucho más energética. El núcleo se queda con los mismos protones y neutrones: <b>A y Z no cambian</b>.' }
   };
   const COL = { s: ['#14212d', '#fff'], b: ['#cfe6f7', INK], p: ['#fde0c2', INK], a: ['#f6e9a2', INK], f: ['#d3efbf', INK], x: ['#e6ebef', INK] };
   const COLM = { s: '#14212d', b: '#3b8fd0', p: '#e8873a', a: '#d4b106', f: '#4f9d3a', x: '#b5c0c9' };
@@ -70,7 +70,7 @@
     a: 'Salen juntos 2 protones y 2 neutrones: un núcleo de helio.',
     b: 'El electrón no estaba dentro: se crea al pasar el neutrón a protón.',
     p: 'El positrón se crea cuando un protón pasa a neutrón.',
-    g: 'Solo sale energía: el núcleo tiene los mismos nucleones.'
+    g: 'Sale un fotón γ: el núcleo pierde energía y conserva sus nucleones.'
   };
   function pintaVisor() {
     const el = $('#vis'), u = E.ult;
@@ -228,6 +228,7 @@
     },
     preguntas: [
       { q: 'En la emisión β⁻ sale un electrón del núcleo. ¿De dónde viene?', o: ['De la corteza del átomo', 'Estaba guardado dentro del núcleo', 'Se crea cuando un neutrón pasa a protón'], ok: 2, e: 'En el núcleo no hay electrones. Un neutrón se convierte en protón y en ese instante se crean el electrón y un antineutrino, que salen disparados.', pista: 'Pulsa β⁻ y fíjate en el nucleón que cambia de color.', b: ['emite:b', 'Ver una emisión β⁻'] },
+      { q: 'La radiación α no atraviesa ni una hoja de papel. ¿Es inofensiva?', o: ['Sí: no puede hacer daño a nadie', 'Fuera del cuerpo apenas daña, pero respirada o tragada es la que más', 'Solo es peligrosa si atraviesa el plomo'], ok: 1, e: 'La piel la para. Pero si la fuente entra en el cuerpo, como el radón que se respira, la α deja toda su energía en muy poco espacio, junto a las células.', pista: 'Penetrar poco no es lo mismo que dañar poco: ¿dónde deja su energía?' },
       { q: 'Te hacen una radiografía. ¿Te vuelves radiactivo?', o: ['Sí, durante unas horas', 'No: recibir radiación no te convierte en fuente', 'Solo si es en los huesos'], ok: 1, e: 'Irradiar no es contaminar. Los rayos X o γ te atraviesan o los absorbes, pero no dejan nada dentro. Contaminarse es otra cosa: llevar encima o dentro sustancia radiactiva.', pista: 'En «¿Qué la detiene?» la lámina para la radiación, pero no se convierte en fuente.' },
       { q: 'Un núcleo emite una partícula α. ¿Cómo quedan A y Z?', o: ['A baja 4 y Z baja 2', 'A baja 2 y Z baja 4', 'A no cambia y Z sube 1'], ok: 0, e: 'La partícula α es un núcleo de helio: 2 protones y 2 neutrones. Se lleva 4 nucleones, de los que 2 son protones.', pista: 'Pulsa α y mira los números de la ecuación.' },
       { q: '¿Qué radiación atraviesa una hoja de papel pero no una lámina de aluminio?', o: ['α', 'β', 'γ'], ok: 1, e: 'La α no pasa del papel; la β atraviesa el papel y se queda en el aluminio; la γ atraviesa los dos y solo el plomo grueso la atenúa.', pista: 'Pruébalo en «¿Qué la detiene?»: cambia la fuente y pon láminas.' }

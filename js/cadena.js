@@ -144,7 +144,7 @@
     const C = CANAL[E.canal], ra = Rn(C.a[1]), rb = Rn(C.b[1]);
     let v = `<g id="fv-n0"><circle cx="0" cy="0" r="7" fill="url(#gne)" filter="url(#som1)"/><path d="M12 4L40 14" stroke="#bfeaff" stroke-width="2" marker-end="url(#fb)" opacity=".9"/></g>` + `<text id="fv-tn" x="22" y="72" font-size="15" fill="${CLA}">neutrón</text>`;
     v += `<circle id="fv-gl" cx="296" cy="150" r="96" fill="url(#glow)" opacity="0"/>`;
-    v += `<g id="fv-u">${nucSVG(0, 0, 92, 143, 45, 4)}</g>` + T(122, 196, 'uranio-235', { a: 'middle', f: '#fff', w: 700 }) + T(122, 215, '92 p · 143 n', { a: 'middle', f: CLA });
+    v += `<g id="fv-u">${nucSVG(0, 0, 92, 143, 45, 4)}</g>` + `<g id="fv-l5">` + T(122, 196, 'uranio-235', { a: 'middle', f: '#fff', w: 700 }) + T(122, 215, '92 p · 143 n', { a: 'middle', f: CLA }) + `</g><g id="fv-l6" opacity="0">` + T(122, 196, 'uranio-236', { a: 'middle', f: '#fff', w: 700 }) + T(122, 215, 'absorbe el neutrón: inestable', { a: 'middle', f: CLA }) + `</g>`;
     v += `<g id="fv-d" opacity="0"><path d="M176 128h34" stroke="#f4c36a" stroke-width="3" marker-end="url(#fy)"/>` + T(232, 58, C.ta, { a: 'middle', f: '#fff', w: 700 }) + T(338, 250, C.tb, { a: 'middle', f: '#fff', w: 700 }) + T(388, 136, C.n + ' neutrones', { a: 'end', f: CLA }) + T(388, 155, 'nuevos', { a: 'end', f: CLA }) + `</g>`;
     v += `<g id="fv-a" opacity="0">${nucSVG(0, 0, C.a[0], C.a[1] - C.a[0], ra, 9)}</g><g id="fv-b" opacity="0">${nucSVG(0, 0, C.b[0], C.b[1] - C.b[0], rb, 12)}</g>`;
     for (let i = 0; i < C.n; i++) v += `<g id="fv-n${i + 1}" opacity="0"><circle cx="0" cy="0" r="7" fill="url(#gne)" filter="url(#som1)"/></g>`;
@@ -156,7 +156,7 @@
     const t = E.tv, at = (id, k, v) => { const e = document.getElementById(id); if (e) e.setAttribute(k, v); };
     if (!document.getElementById('fv-u')) return;
     const p1 = clamp(t / 1.2, 0, 1), w = t < 1.2 ? 0 : t < 1.9 ? suave((t - 1.2) / .7) : 1 - suave((t - 1.9) / .3), s = suave((t - 1.9) / .8);
-    at('fv-n0', 'transform', `translate(${f1(lerp(34, 78, p1))},${f1(lerp(92, 110, p1))})`); at('fv-n0', 'opacity', t < 1.2 ? 1 : 0); at('fv-tn', 'opacity', t < 1.2 ? 1 : .0);
+    at('fv-n0', 'transform', `translate(${f1(lerp(34, 78, p1))},${f1(lerp(92, 110, p1))})`); at('fv-n0', 'opacity', t < 1.2 ? 1 : 0); at('fv-tn', 'opacity', t < 1.2 ? 1 : .0); at('fv-l5', 'opacity', t < 1.2 ? 1 : 0); at('fv-l6', 'opacity', t < 1.2 ? 0 : (1 - Math.min(1, s * 3)).toFixed(2));
     at('fv-u', 'transform', `translate(122,128) rotate(28) scale(${(1 + .24 * w).toFixed(3)},${(1 - .15 * w).toFixed(3)}) rotate(-28)`); at('fv-u', 'opacity', lerp(1, .22, s).toFixed(2));
     at('fv-gl', 'opacity', (s <= 0 ? 0 : s < .3 ? s / .3 : lerp(1, .5, (s - .3) / .7)).toFixed(2));
     at('fv-a', 'transform', `translate(${f1(lerp(122, 262, s))},${f1(lerp(128, 104, s))})`); at('fv-b', 'transform', `translate(${f1(lerp(122, 338, s))},${f1(lerp(128, 202, s))})`);
@@ -175,7 +175,7 @@
     barra: () => `<span class="rot">Situación</span>` + Object.keys(SIT).map(k => chip('sit:' + k, SIT[k], E.sit == k)).join('') + `<div class="ec"><span>${iso(92, 235)} + n → ${iso(56, 141)} + ${iso(36, 92)} + 3 n + energía</span></div>`,
     visor(el) {
       html(el, `<svg viewBox="0 0 400 360" role="img" aria-label="Un neutrón parte un núcleo de uranio-235 en dos fragmentos y salen dos o tres neutrones">${visorSVG()}</svg><div class="vt" style="top:8px">Modelo: una fisión, de cerca</div>
-      <div class="vt oro" style="top:282px">Cada fisión libera unos 200 MeV y 2 o 3 neutrones (de media, 2,4).</div>
+      <div class="vt oro" style="top:272px">Unos 200 MeV por fisión, casi todo en el movimiento de los fragmentos (acaba en calor), y 2 o 3 neutrones.</div>
       <div class="vley"><span><i style="background:radial-gradient(circle at 35% 30%,#ffc9a8,#e8632c 50%,#7c2606)"></i>protón</span><span><i style="background:radial-gradient(circle at 35% 30%,#f4f8fb,#9fb2c2 50%,#3f5263)"></i>neutrón</span><span><i style="background:radial-gradient(circle at 40% 35%,#fff,#bfeaff 60%,#5aaedb)"></i>neutrón libre</span></div>`);
       animaVisor();
     },
@@ -206,12 +206,13 @@
       { q: '¿Para qué sirve el agua que rodea al combustible, además de enfriar?', o: ['Frena la reacción para que no se dispare', 'Frena los neutrones para que haya más fisiones', 'Absorbe los neutrones que sobran'], ok: 1, e: 'Un neutrón lento parte el uranio-235 mucho mejor que uno rápido. El agua es el moderador: frena los neutrones. Las que absorben son las barras.', pista: 'Pulsa «Sin agua» y mira qué le pasa a k.', b: ['agua:0', 'Probar sin agua'] },
       { q: '¿Puede una central nuclear explotar como una bomba atómica?', o: ['Sí, si se sacan todas las barras', 'No: su uranio solo tiene un 4 % de uranio-235', 'Sí, si se queda sin agua'], ok: 1, e: 'Una bomba necesita más del 90 % de uranio-235. Con un 4 % la reacción no puede crecer tan deprisa. Los accidentes graves han sido de otro tipo: el combustible se funde por falta de refrigeración.', pista: 'Mira la tira de puntos que hay debajo del reactor.' },
       { q: 'Si el reactor se queda sin agua, ¿qué ocurre?', o: ['La reacción en cadena se dispara', 'La reacción en cadena se apaga, pero el combustible sigue caliente', 'No pasa nada: ya es seguro'], ok: 1, e: 'Sin moderador la cadena se corta. Pero los fragmentos de fisión son radiactivos y siguen dando calor mucho tiempo: por eso hay que seguir enfriando.', pista: 'Pulsa «Sin agua» y lee el aviso.', b: ['agua:0', 'Probar sin agua'] },
+      { q: '¿Qué sale por las torres grandes de una central nuclear?', o: ['Humo radiactivo', 'Vapor de agua', 'CO₂ de quemar el uranio'], ok: 1, e: 'Son torres de refrigeración: enfrían con aire el agua que se lleva el calor sobrante, y sale vapor de agua sin contacto con el combustible. El uranio no se quema: no hay combustión ni humo.', pista: 'En un reactor no hay fuego: la energía sale de las fisiones.' },
       { q: 'El cesio-137 de los residuos tiene una semivida de 30 años. ¿Cuánto tarda en quedar la octava parte?', o: ['30 años', '90 años', '240 años'], ok: 1, e: 'Tres semividas: ½ · ½ · ½ = ⅛, y 3 · 30 = 90 años. Otros residuos tienen semividas de miles de años.', pista: 'Cada semivida deja la mitad. ¿Cuántas hacen falta para llegar a un octavo?', b: ['ir:semivida', 'Ir a Semivida'] }
     ],
-    ayuda: `<p>A la izquierda, <b>una fisión de cerca</b>: un neutrón parte un núcleo de uranio-235 en dos fragmentos y salen 2 o 3 neutrones nuevos. En el centro, el <b>núcleo del reactor</b>: cada neutrón nuevo puede partir otro uranio, acabar en una barra de control o perderse.</p>
+    ayuda: `<p>A la izquierda, <b>una fisión de cerca</b>: el uranio-235 absorbe un neutrón, el uranio-236 que se forma vibra, se deforma y se parte en dos fragmentos, y salen 2 o 3 neutrones nuevos. El neutrón no lo rompe de un golpe. En el centro, el <b>núcleo del reactor</b>: cada neutrón nuevo puede partir otro uranio, acabar en una barra de control o perderse.</p>
     <ul><li>Las <b>barras de control</b> absorben neutrones. Mételas o sácalas y mira <b>k</b>, el número de fisiones nuevas que provoca cada fisión: con k &gt; 1 crece, con k = 1 se mantiene y con k &lt; 1 se apaga.</li>
     <li><b>Lanzar un neutrón</b> arranca la cadena. <b>Pausa</b> y <b>Paso</b> la detienen o la avanzan una generación; en pausa, cada neutrón lleva una flecha que dice hacia dónde va.</li>
-    <li><b>Moderador</b>: el agua frena los neutrones. Sin agua, pasan de largo y la cadena se corta.</li>
+    <li><b>Moderador</b>: el agua frena los neutrones. Sin agua, pasan de largo y la cadena se corta. Así son los reactores de agua, como los de España; otros diseños se comportan de otra manera.</li>
     <li><b>Situación</b> prepara el reactor: arrancando, a potencia estable, parado o con un núcleo solo.</li>
     <li>Si la potencia sube demasiado deprisa, salta la <b>parada automática</b>, como en un reactor real.</li></ul>
     <p class="fino">Es un modelo: solo se dibujan núcleos de uranio-235 (en el combustible real son 4 de cada 100) y los que se parten se reponen para poder seguir. El reparto de neutrones (0,9 a las barras con ellas al 55 % y 0,5 al resto) es orientativo. Cada fisión da fragmentos distintos; los 200 MeV son la media contando la desintegración posterior de los fragmentos. Equivalencia con el carbón: 29,3 MJ por kilogramo.</p>`,

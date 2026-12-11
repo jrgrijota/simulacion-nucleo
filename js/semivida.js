@@ -13,7 +13,7 @@
     madera: { n: 'Madera de un barco', iso: 'C14', f: .25, t: 'queda el <b>25 %</b> del carbono-14 que tenía el árbol vivo.', fin: 'Dos semividas justas: 2 · 5730.' },
     hueso: { n: 'Hueso', iso: 'C14', f: .70, t: 'queda el <b>70 %</b> del carbono-14 que tenía el animal vivo.', fin: 'Aproximadamente media semivida.' },
     roca: { n: 'Roca', iso: 'C14', trampa: 'Una roca nunca estuvo viva: no tomó carbono-14 del aire, así que no hay nada que medir. Las rocas se datan con isótopos de semivida muy larga, como el uranio-238.', boton: ['datar:meteorito', 'Datarla con uranio-238'] },
-    dino: { n: 'Hueso de dinosaurio', iso: 'C14', trampa: 'Murió hace 66 millones de años: unas 11 500 semividas del carbono-14. No queda ni un núcleo que medir. El carbono-14 solo sirve hasta unos 50 000 años (9 semividas: queda 1 de cada 500) y solo para lo que estuvo vivo.' },
+    dino: { n: 'Hueso de dinosaurio', iso: 'C14', trampa: 'Los últimos dinosaurios murieron hace 66 millones de años: más de 11 500 semividas del carbono-14. No queda ni un núcleo que medir. El carbono-14 solo sirve hasta unos 50 000 años (9 semividas: queda 1 de cada 500) y solo para lo que estuvo vivo.' },
     meteorito: { n: 'Roca', iso: 'U238', f: .5, t: 'queda el <b>50 %</b> del uranio-238 que tenía al formarse.', fin: 'Una semivida: la edad de los meteoritos y de la Tierra.' }
   };
   const TAM = [16, 100, 400, 10000];
@@ -126,7 +126,7 @@
       if (MUE[p.get('datar')]) this.accion('datar', [p.get('datar')]);
     },
     enlace: () => ({ iso: E.iso, n: E.n, sem: E.seed, t: +(E.t / I().T).toFixed(3), real: E.real ? 1 : '', datar: E.datar ? E.datar.m : '' }),
-    titMan: () => 'Tiempo', titDia: () => 'La muestra se va apagando',
+    titMan: () => 'Tiempo', titDia: () => 'Cada vez se desintegran menos',
     notaDia: () => `${I().modo == 'b' ? 'β⁻' : 'α'} · ${NOM[I().Z]}-${I().A} · ${I().uso}`,
     notaCu: () => E.datar ? 'datar una muestra' : chip('real:0', 'modelo', !E.real) + ' ' + chip('real:1', '1 µg real', E.real),
     amplia: [{ id: 'nt', t: 'Núcleos que quedan', x: 532, y: 8, fn: (W, H) => gNT(W, H) }, { id: 'act', t: 'Actividad', x: 532, y: 414, fn: (W, H) => gAct(W, H) }],
@@ -195,6 +195,8 @@
       { q: 'Pasadas dos semividas, ¿cuántos núcleos quedan sin desintegrar?', o: ['Ninguno: dos mitades hacen el total', 'Alrededor de la cuarta parte', 'La mitad: la semivida no cambia'], ok: 1, e: 'En cada semivida se desintegra la mitad de los que quedan, no la mitad de los del principio: ½ · ½ = ¼.', pista: 'Pulsa «+ 1 semivida» dos veces desde cero y mira cuántos quedan.' },
       { q: 'Un núcleo lleva tres semividas sin desintegrarse. ¿Qué probabilidad tiene de hacerlo en la siguiente?', o: ['Casi segura: ya le toca', 'La mitad, como siempre', 'Muy baja: es de los resistentes'], ok: 1, e: 'Los núcleos no envejecen ni tienen memoria: en cada semivida, cada uno tiene la misma probabilidad, ½.', pista: 'Sigue a un núcleo varias veces: unas veces cae enseguida y otras aguanta mucho.', b: ['marca', 'Seguir a un núcleo'] },
       { q: 'Con 16 núcleos la escalera no sigue la curva. ¿Falla la ley de desintegración?', o: ['Sí: solo vale para el carbono-14', 'No: es una ley estadística y acierta con muchos núcleos', 'Sí: la simulación tiene un error'], ok: 1, e: 'La ley no dice cuándo se desintegra cada núcleo, sino qué fracción lo hace. En 1 µg hay 10¹⁶ núcleos y el azar ya no se nota.', pista: 'Compara 16 con 10 000 y pulsa «Repetir» varias veces.' },
+      { q: 'Tienes 1 g de carbono-14 y pasa una semivida. ¿Qué masa tiene ahora la muestra?', o: ['Medio gramo: la otra mitad ha desaparecido', 'Casi 1 g: la mitad se ha convertido en nitrógeno-14', 'Nada: se ha gastado entera'], ok: 1, e: 'Los núcleos no desaparecen al desintegrarse: cada carbono-14 pasa a nitrógeno-14, que tiene casi la misma masa. Lo que se reduce a la mitad es el carbono-14, y con él la actividad.', pista: 'Mira la leyenda del modelo: ¿qué son los puntos oscuros?' },
+      { q: 'Si calentamos la muestra a 1000 °C, ¿cambia la semivida?', o: ['Sí: se desintegra más deprisa', 'No: el calor y las reacciones químicas no llegan al núcleo', 'Sí: el calor la detiene'], ok: 1, e: 'La desintegración ocurre dentro del núcleo. Calentar, enfriar, mezclar o hacer reaccionar la sustancia cambia los átomos por fuera, no el núcleo: la semivida sigue igual.', pista: 'La semivida es propia de cada isótopo: cambia de isótopo y compara.' },
       { q: '¿Se puede saber la edad de un hueso de dinosaurio con carbono-14?', o: ['Sí, como con cualquier hueso', 'No: después de unos 50 000 años ya no queda carbono-14 que medir', 'No: los dinosaurios no tenían carbono'], ok: 1, e: 'Tras 9 semividas queda 1 núcleo de cada 500. Para millones de años se usan isótopos de semivida larguísima, como el uranio-238, en las rocas.', pista: 'Abre «Datar una muestra» y elige el hueso de dinosaurio.', b: ['datar:dino', 'Datar una muestra'] }
     ],
     ayuda: `<p>Cada punto del modelo es un núcleo radiactivo. Se desintegran <b>al azar</b>: la línea azul es lo que ocurre en esta muestra y la gris, lo que predice la ley N = N<sub>0</sub> · e<sup>−λ · t</sup>.</p>
@@ -205,6 +207,7 @@
     <li>En «La cuenta», <b>1 µg real</b> hace el cálculo con una muestra de verdad: núcleos, λ en s⁻¹ y actividad en becquerelios.</li>
     <li><b>Datar una muestra</b>: primero se busca la edad moviendo el tiempo y después aparece la cuenta con el logaritmo. Dos de las muestras tienen trampa.</li>
     <li>El altavoz del contador enciende el clic de cada desintegración.</li></ul>
+    <p>El color es un código: los núcleos que se desintegran no se apagan ni desaparecen, se convierten en otro núcleo, y las sustancias radiactivas no brillan. La radiactividad también es natural: el carbono-14 de tu cuerpo da unas 3000 desintegraciones por segundo.</p>
     <p class="fino">El núcleo que resulta puede ser a su vez radiactivo (el polonio-218 del radón, el torio-234 del uranio): aquí solo se cuenta el isótopo elegido. En el eje del tiempo caben cuatro semividas.</p>`,
     accion(a, r, el, ev) {
       const i = I();
