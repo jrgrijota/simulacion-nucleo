@@ -9,15 +9,15 @@ function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.im
 /* ---------- números ---------- */
 const SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const sup = n => String(n).replace(/-/g, '⁻').replace(/\d/g, d => SUPS[d]);
-const nf = (x, d = 0) => (Object.is(+x.toFixed(d), -0) ? 0 : x).toFixed(d).replace('.', ',').replace('-', '−');
+const nf = (x, d = 0) => (Object.is(+x.toFixed(d), -0) ? 0 : x).toFixed(d).replace('.', i18n.lang === 'en' ? '.' : ',').replace('-', '−');
 const miles = n => { const s = String(Math.round(Math.abs(n))); return (n < 0 ? '−' : '') + (s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s); };
 function sci(x, d = 2) { if (!x) return '0'; let e = Math.floor(Math.log10(Math.abs(x))), m = x / 10 ** e; if (+Math.abs(m).toFixed(d) >= 10) { m /= 10; e++; } return nf(m, d) + ' · 10' + sup(e); }
-const masa = x => { const [a, b] = x.toFixed(6).split('.'); return a + ',' + b.slice(0, 3) + ' ' + b.slice(3); };
+const masa = x => { const [a, b] = x.toFixed(6).split('.'); return a + (i18n.lang === 'en' ? '.' : ',') + b.slice(0, 3) + ' ' + b.slice(3); };
 function paso(v) { const p = 10 ** Math.floor(Math.log10(v)), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
 
 /* ---------- núclidos ---------- */
 const SIM = 'n H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
-const NOM = 'neutrón hidrógeno helio litio berilio boro carbono nitrógeno oxígeno flúor neón sodio magnesio aluminio silicio fósforo azufre cloro argón potasio calcio escandio titanio vanadio cromo manganeso hierro cobalto níquel cobre zinc galio germanio arsénico selenio bromo kriptón rubidio estroncio itrio circonio niobio molibdeno tecnecio rutenio rodio paladio plata cadmio indio estaño antimonio telurio yodo xenón cesio bario lantano cerio praseodimio neodimio prometio samario europio gadolinio terbio disprosio holmio erbio tulio iterbio lutecio hafnio tántalo wolframio renio osmio iridio platino oro mercurio talio plomo bismuto polonio astato radón francio radio actinio torio protactinio uranio neptunio plutonio americio curio berkelio californio einstenio fermio mendelevio nobelio lawrencio rutherfordio dubnio seaborgio bohrio hasio meitnerio darmstatio roentgenio copernicio nihonio flerovio moscovio livermorio teneso oganesón'.split(' ');
+const NOM = i18n.t("neutrón hidrógeno helio litio berilio boro carbono nitrógeno oxígeno flúor neón sodio magnesio aluminio silicio fósforo azufre cloro argón potasio calcio escandio titanio vanadio cromo manganeso hierro cobalto níquel cobre zinc galio germanio arsénico selenio bromo kriptón rubidio estroncio itrio circonio niobio molibdeno tecnecio rutenio rodio paladio plata cadmio indio estaño antimonio telurio yodo xenón cesio bario lantano cerio praseodimio neodimio prometio samario europio gadolinio terbio disprosio holmio erbio tulio iterbio lutecio hafnio tántalo wolframio renio osmio iridio platino oro mercurio talio plomo bismuto polonio astato radón francio radio actinio torio protactinio uranio neptunio plutonio americio curio berkelio californio einstenio fermio mendelevio nobelio lawrencio rutherfordio dubnio seaborgio bohrio hasio meitnerio darmstatio roentgenio copernicio nihonio flerovio moscovio livermorio teneso oganesón").split(' ');
 const ME = 0.000549, MP = 1.007276, MN = 1.008665, MH = 1.007825, UMEV = 931.5;
 const IDX = { '0-1': [1, 1.008665, 609.8, 'b'] };
 for (const z in NUCLIDOS) for (const r of NUCLIDOS[z]) IDX[z + '-' + r[0]] = r;
@@ -36,18 +36,18 @@ const iso = (Z, A, m = '') => `<sup>${A}${m}</sup>${SIM[Z]}`;
 const isoU = (Z, A) => sup(A) + SIM[Z];
 const isoAZ = (A, Z, s) => `<span style="white-space:nowrap"><span class="az"><i>${A}</i><i>${String(Z).replace('-', '−')}</i></span>${s}</span>`;
 function tiempoTxt(s) {
-  if (s < 0) return 'no medida';
+  if (s < 0) return i18n.t("no medida");
   const a = s / 31556926;
   if (s < 1e-3) return sci(s, 1) + ' s';
   if (s < 1) return nf(s * 1000, s < .01 ? 1 : 0) + ' ms';
   if (s < 120) return nf(s, s < 10 ? 2 : 1) + ' s';
   if (s < 7200) return nf(s / 60, 1) + ' min';
   if (s < 172800) return nf(s / 3600, 1) + ' h';
-  if (a < 2) return nf(s / 86400, s < 8640000 ? 2 : 0) + ' días';
-  if (a < 100) return nf(a, 2) + ' años';
-  if (a < 1e6) return miles(+a.toPrecision(3)) + ' años';
-  if (a < 1e13) { const m = a / 1e6; return (m < 100 ? nf(m, m < 10 ? 2 : 1) : miles(+m.toPrecision(3))) + ' millones de años'; }
-  return sci(a, 1) + ' años';
+  if (a < 2) return i18n.t("{0} días", { 0: nf(s / 86400, s < 8640000 ? 2 : 0) });
+  if (a < 100) return i18n.t("{0} años", { 0: nf(a, 2) });
+  if (a < 1e6) return i18n.t("{0} años", { 0: miles(+a.toPrecision(3)) });
+  if (a < 1e13) { const m = a / 1e6; return i18n.t("{0} millones de años", { 0: (m < 100 ? nf(m, m < 10 ? 2 : 1) : miles(+m.toPrecision(3))) }); }
+  return i18n.t("{0} años", { 0: sci(a, 1) });
 }
 
 /* ---------- dibujo ---------- */
@@ -127,7 +127,7 @@ function pinta(q = 'bvmdcp') {
   if (q.includes('d')) {
     pon('t-dia', m.titDia()); pon('n-dia', m.notaDia());
     m.diag($('#dia'));
-    html($('#dia-bot'), (m.amplia || []).map(g => `<button type="button" class="ampb" style="left:${g.x}px;top:${g.y}px" data-a="amp:${g.id}" title="Ampliar la gráfica" aria-label="Ampliar la gráfica: ${g.t}">${AMPI}</button>`).join(''));
+    html($('#dia-bot'), (m.amplia || []).map(g => `<button type="button" class="ampb" style="left:${g.x}px;top:${g.y}px" data-a="amp:${g.id}" title="${i18n.t('Ampliar la gráfica')}" aria-label="${i18n.t('Ampliar la gráfica: {0}', { 0: g.t })}">${AMPI}</button>`).join(''));
     if (S.amp) pintaAmp();
   }
   if (q.includes('c')) { html($('#cu'), m.cuenta()); pon('n-cu', m.notaCu()); }
@@ -138,17 +138,17 @@ function pintaAmp() {
   const m = M(), g = (m.amplia || []).find(g => g.id == S.amp), el = $('#amp');
   if (!g) { S.amp = null; el.hidden = true; return; }
   el.hidden = false;
-  html(el, `<div class="pc"><h2>${g.t}</h2><button type="button" class="btn peq" data-a="amp:">Cerrar ✕</button></div>` + svgDia(g.fn(1340, 606), 1340, 606));
+  html(el, `<div class="pc"><h2>${g.t}</h2><button type="button" class="btn peq" data-a="amp:">${i18n.t('Cerrar ✕')}</button></div>` + svgDia(g.fn(1340, 606), 1340, 606));
 }
 function pintaPiensa() {
   const m = M(), L = m.preguntas, e = S.preg[S.modo] = S.preg[S.modo] || { i: 0, r: -1 }, p = L[e.i];
-  pon('n-pi', `${e.i + 1} de ${L.length}`);
+  pon('n-pi', i18n.t("{0} de {1}", { 0: e.i + 1, 1: L.length }));
   let h = `<p>${p.q}</p>`;
   if (e.r < 0) h += p.o.map((o, k) => `<button type="button" class="op" data-a="op:${k}"><i></i><span>${o}</span></button>`).join('');
   else {
     const ok = e.r == p.ok;
-    h += `<div class="exp" style="margin-top:0"><b class="${ok ? 'bien' : 'sube'}">${ok ? 'Eso es.' : 'No.'}</b> ${ok ? p.e : (p.p && p.p[e.r]) || p.pista || 'Míralo en la simulación y prueba otra vez.'}</div>
-    <div class="pnav">${ok ? '' : '<button type="button" class="btn" data-a="op:-1">Probar otra vez</button>'}${ok && p.b ? `<button type="button" class="btn" data-a="${p.b[0]}">${p.b[1]}</button>` : ''}<span class="f1"></span><button type="button" class="btn${ok ? ' pri' : ''}" data-a="preg:1">Siguiente ›</button></div>`;
+    h += `<div class="exp" style="margin-top:0"><b class="${ok ? 'bien' : 'sube'}">${ok ? i18n.t("Eso es.") : i18n.t("No.")}</b> ${ok ? p.e : (p.p && p.p[e.r]) || p.pista || i18n.t("Míralo en la simulación y prueba otra vez.")}</div>
+    <div class="pnav">${ok ? '' : i18n.t("<button type=\"button\" class=\"btn\" data-a=\"op:-1\">Probar otra vez</button>")}${ok && p.b ? `<button type="button" class="btn" data-a="${p.b[0]}">${p.b[1]}</button>` : ''}<span class="f1"></span><button type="button" class="btn${ok ? ' pri' : ''}" data-a="preg:1">Siguiente ›</button></div>`;
   }
   html($('#pi'), h);
 }
@@ -156,14 +156,13 @@ function aviso(t, ms = 2600) { const a = $('#aviso'); a.textContent = t; a.hidde
 function dialogo(t, c) { const d = $('#dlg'); $('#dlg-t').textContent = t; $('#dlg-c').innerHTML = c; d.style.zoom = movil() ? 1 : Math.max(1, window.__k || 1); if (!d.open) d.showModal(); }
 function ajustesHTML() {
   const f = (t, k, ops) => `<div class="aj"><b>${t}</b>${ops.map(([v, n]) => chip(`aj:${k}:${v}`, n, String(S[k]) == String(v))).join('')}</div>`;
-  return f('Nivel de las ecuaciones', 'nivel', [['eso', '4.º ESO (sin neutrinos)'], ['bach', '2.º Bachillerato']]) +
-    f('Velocidad', 'vel', [[.4, 'Lenta'], [1, 'Normal'], [2.5, 'Rápida']]) +
-    f('Sonido del contador', 'sonido', [[false, 'Apagado'], [true, 'Encendido']]) +
-    f('Masas en «La cuenta»', 'masas', [['nuc', 'Del núcleo'], ['ato', 'Del átomo (las de las tablas)']]) +
-    f('Curva de energía de enlace', 'valle', [[false, 'Como en los libros'], [true, 'Como un valle']]) +
-    `<p class="fino">La velocidad lenta sirve de cámara lenta en todos los modos. En Reacción en cadena hay además «Pausa» y «Paso»; en Semivida, «+ 1 semivida»; en Desintegraciones, cada emisión es un paso.</p>`;
+  return i18n.t("{0}<p class=\"fino\">La velocidad lenta sirve de cámara lenta en todos los modos. En Reacción en cadena hay además «Pausa» y «Paso»; en Semivida, «+ 1 semivida»; en Desintegraciones, cada emisión es un paso.</p>", { 0: f(i18n.t("Nivel de las ecuaciones"), 'nivel', [['eso', i18n.t("4.º ESO (sin neutrinos)")], ['bach', i18n.t("2.º Bachillerato")]]) +
+    f(i18n.t("Velocidad"), 'vel', [[.4, i18n.t("Lenta")], [1, i18n.t("Normal")], [2.5, i18n.t("Rápida")]]) +
+    f(i18n.t("Sonido del contador"), 'sonido', [[false, i18n.t("Apagado")], [true, i18n.t("Encendido")]]) +
+    f(i18n.t("Masas en «La cuenta»"), 'masas', [['nuc', i18n.t("Del núcleo")], ['ato', i18n.t("Del átomo (las de las tablas)")]]) +
+    f(i18n.t("Curva de energía de enlace"), 'valle', [[false, i18n.t("Como en los libros")], [true, i18n.t("Como un valle")]]) });
 }
-const AYUDA_PIE = `<p class="fino">Datos: masas atómicas de la evaluación AME2020 y semividas y modos de desintegración de NUBASE2020 (3557 núclidos, incluidos en la simulación). Se usan, como en los libros de texto, 5730 años para el carbono-14 y 4,47 · 10⁹ años para el uranio-238 (NUBASE2020 da 5700 y 4,46 · 10⁹); 1 u equivale a 931,5 MeV. Los modelos no están a escala y los colores son un código: los nucleones no tienen color.</p>`;
+const AYUDA_PIE = i18n.t("<p class=\"fino\">Datos: masas atómicas de la evaluación AME2020 y semividas y modos de desintegración de NUBASE2020 (3557 núclidos, incluidos en la simulación). Se usan, como en los libros de texto, 5730 años para el carbono-14 y 4,47 · 10⁹ años para el uranio-238 (NUBASE2020 da 5700 y 4,46 · 10⁹); 1 u equivale a 931,5 MeV. Los modelos no están a escala y los colores son un código: los nucleones no tienen color.</p>");
 function enlaceURL() {
   const q = new URLSearchParams({ modo: S.modo }), e = M().enlace();
   for (const k in e) if (e[k] !== undefined && e[k] !== null && e[k] !== '') q.set(k, e[k]);
@@ -186,12 +185,12 @@ function accion(el, ev) {
   const [a, ...r] = el.dataset.a.split(':');
   switch (a) {
     case 'modo': cambiaModo(r[0]); break;
-    case 'ayuda': dialogo('Cómo se usa · ' + M().nombre, M().ayuda + AYUDA_PIE); break;
-    case 'ajustes': dialogo('Ajustes', ajustesHTML()); break;
+    case 'ayuda': dialogo(i18n.t("Cómo se usa · {0}", { 0: M().nombre }), M().ayuda + AYUDA_PIE); break;
+    case 'ajustes': dialogo(i18n.t("Ajustes"), ajustesHTML()); break;
     case 'aj': { const k = r[0], v = r[1]; S[k] = v == 'true' ? true : v == 'false' ? false : isNaN(v) ? v : +v; $('#dlg-c').innerHTML = ajustesHTML(); const b = $(`#dlg-c [data-a="${el.dataset.a}"]`); b && b.focus(); if (M().ajuste) M().ajuste(k); pinta(); break; }
     case 'reinicia': M().ini(); S.preg[S.modo] = { i: 0, r: -1 }; cambiaModo(S.modo); break;
     case 'completa': if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => { }); break;
-    case 'enlace': { const u = enlaceURL(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => aviso('Enlace copiado: abre la simulación tal como está ahora.'), () => dialogo('Enlace para clase', `<p>Copia esta dirección: abre la simulación tal como está ahora.</p><p style="word-break:break-all"><b>${u.replace(/&/g, '&amp;')}</b></p>`)); break; }
+    case 'enlace': { const u = enlaceURL(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => aviso(i18n.t("Enlace copiado: abre la simulación tal como está ahora.")), () => dialogo(i18n.t("Enlace para clase"), i18n.t("<p>Copia esta dirección: abre la simulación tal como está ahora.</p><p style=\"word-break:break-all\"><b>{0}</b></p>", { 0: u.replace(/&/g, '&amp;') }))); break; }
     case 'amp': S.amp = r[0] || null; if (S.amp) { pintaAmp(); const b = $('#amp button'); b && b.focus(); } else { $('#amp').hidden = true; } break;
     case 'op': S.preg[S.modo].r = +r[0]; pintaPiensa(); { const b = $('#pi .btn.pri') || $('#pi .btn') || $('#pi .op'); b && b.focus({ preventScroll: true }); } break;
     case 'preg': { const e = S.preg[S.modo]; e.i = (e.i + +r[0] + M().preguntas.length) % M().preguntas.length; e.r = -1; pintaPiensa(); const b = $('#pi .op'); b && b.focus({ preventScroll: true }); break; }

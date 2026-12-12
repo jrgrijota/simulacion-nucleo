@@ -4,10 +4,10 @@
   const W = 572, H = 376, G = 1.6, VIDA = 1.1, COLS = 11, FILAS = 6, BARRAS = [1.5, 3.5, 5.5, 7.5, 9.5];
   const gx = c => 70 + c * 43.2, gy = q => 74 + q * 45;
   const CANAL = [
-    { a: [56, 141], b: [36, 92], n: 3, ta: 'bario-141', tb: 'kriptón-92' },
-    { a: [54, 140], b: [38, 94], n: 2, ta: 'xenón-140', tb: 'estroncio-94' }
+    { a: [56, 141], b: [36, 92], n: 3, ta: i18n.t("bario-141"), tb: i18n.t("kriptón-92") },
+    { a: [54, 140], b: [38, 94], n: 2, ta: i18n.t("xenón-140"), tb: i18n.t("estroncio-94") }
   ];
-  const SIT = { arrancar: 'Arrancar', estable: 'Potencia estable', parada: 'Parada', solo: 'Un núcleo solo' };
+  const SIT = { arrancar: i18n.t("Arrancar"), estable: i18n.t("Potencia estable"), parada: i18n.t("Parada"), solo: i18n.t("Un núcleo solo") };
   let E, sitios, neu, hist, sucio = true;
   const rodAbs = () => E.agua ? 0.9 / .55 * E.bAct : .1 * E.bAct, resto = () => E.agua ? .5 : 2.15;
   const kAhora = () => E.sit == 'solo' ? 0 : Math.max(0, 2.4 - rodAbs() - resto());
@@ -69,7 +69,7 @@
     }
     neu = vivos.concat(neu.filter(n => n.p < 1 && !vivos.includes(n) && n.p === 0));
     if (E.flash) { E.flash.t += dt; if (E.flash.t > .5) E.flash = null; }
-    if (!E.scram && neu.filter(n => n.dest == 'fisiona').length > 44) { E.scram = true; E.b = 1; aviso('Parada automática: la potencia subía demasiado deprisa.', 4000); pinta('m'); }
+    if (!E.scram && neu.filter(n => n.dest == 'fisiona').length > 44) { E.scram = true; E.b = 1; aviso(i18n.t("Parada automática: la potencia subía demasiado deprisa."), 4000); pinta('m'); }
   }
   function dibuja() {
     const cv = $('#re-cv'); if (!cv) return;
@@ -112,20 +112,20 @@
     // leyenda
     c.fillStyle = 'rgba(6,18,29,.74)'; c.beginPath(); c.roundRect(40, 326, 492, 28, 14); c.fill();
     c.font = '500 15px Inter,"Segoe UI",system-ui,sans-serif'; c.fillStyle = CLA; c.textBaseline = 'middle';
-    bola(c, 60, 340, 7, 'u'); c.fillText('uranio-235', 72, 341); bola(c, 172, 340, 6, 'f'); bola(c, 184, 340, 5, 'f'); c.fillText('fragmentos', 194, 341); bola(c, 296, 340, 4, 'ne'); c.fillText('neutrón', 306, 341);
-    g = c.createLinearGradient(382, 0, 390, 0); g.addColorStop(0, '#5d6b77'); g.addColorStop(.4, '#c3ced7'); g.addColorStop(1, '#3d4852'); c.fillStyle = g; c.beginPath(); c.roundRect(382, 333, 8, 15, 2); c.fill(); c.fillStyle = CLA; c.fillText('barra de control', 396, 341);
-    const ban = $('#re-ban'); if (ban) { const t = banda(); if (ban.__t !== t) { ban.__t = t; ban.hidden = !t; ban.className = 'banda ' + (t && t[0] == '!' ? 'ro' : 'am'); ban.innerHTML = t ? t.replace(/^!/, '') : ''; } }
+    bola(c, 60, 340, 7, 'u'); c.fillText(i18n.t("uranio-235"), 72, 341); bola(c, 172, 340, 6, 'f'); bola(c, 184, 340, 5, 'f'); c.fillText(i18n.t("fragmentos"), 194, 341); bola(c, 296, 340, 4, 'ne'); c.fillText(i18n.t("neutrón"), 306, 341);
+    g = c.createLinearGradient(382, 0, 390, 0); g.addColorStop(0, '#5d6b77'); g.addColorStop(.4, '#c3ced7'); g.addColorStop(1, '#3d4852'); c.fillStyle = g; c.beginPath(); c.roundRect(382, 333, 8, 15, 2); c.fill(); c.fillStyle = CLA; c.fillText(i18n.t("barra de control"), 396, 341);
+    const ban = $('#re-ban'); if (ban) { const t = banda(); if (ban.__t !== t) { ban.__t = t; ban.hidden = !t; ban.className = i18n.t("banda {0}", { 0: (t && t[0] == '!' ? 'ro' : 'am') }); ban.innerHTML = t ? t.replace(/^!/, '') : ''; } }
   }
   function banda() {
-    if (E.sit == 'solo') return 'Un núcleo solo: los neutrones que salen no encuentran a quién partir y la cadena no sigue.';
-    if (!E.agua) return 'Sin agua los neutrones van demasiado rápidos y la reacción se apaga. Pero el combustible sigue caliente: hay que seguir enfriándolo.';
-    if (E.scram) return '!Parada: las barras han caído dentro del todo y absorben casi todos los neutrones.';
+    if (E.sit == 'solo') return i18n.t("Un núcleo solo: los neutrones que salen no encuentran a quién partir y la cadena no sigue.");
+    if (!E.agua) return i18n.t("Sin agua los neutrones van demasiado rápidos y la reacción se apaga. Pero el combustible sigue caliente: hay que seguir enfriándolo.");
+    if (E.scram) return i18n.t("!Parada: las barras han caído dentro del todo y absorben casi todos los neutrones.");
     return '';
   }
   const colK = k => k > 1.008 ? NAR : k < .992 ? AZ : VER;
   function gGen(Wd, Hd) {
     const x0 = 62, xb = Wd - 20, yb = Hd - 30, ya = 46, nb = 14, bw = (xb - x0 - 8) / nb, yy = n => yb - Math.min(40, n) / 40 * (yb - ya), ini = Math.max(0, hist.length - nb), k = kAhora();
-    let d = T(22, 22, 'Fisiones en cada generación', { w: 700 }) + T(Wd == 572 ? xb - 38 : xb, 22, k > 1.008 ? 'k &gt; 1: cada generación, más' : k < .992 ? 'k &lt; 1: cada generación, menos' : 'k = 1: se mantiene', { a: 'end', f: colK(k), w: 650 });
+    let d = T(22, 22, i18n.t("Fisiones en cada generación"), { w: 700 }) + T(Wd == 572 ? xb - 38 : xb, 22, k > 1.008 ? i18n.t("k &gt; 1: cada generación, más") : k < .992 ? i18n.t("k &lt; 1: cada generación, menos") : i18n.t("k = 1: se mantiene"), { a: 'end', f: colK(k), w: 650 });
     d += `<rect x="${x0}" y="${ya}" width="${xb - x0}" height="${yb - ya}" fill="${k > 1.008 ? '#fdeedd' : k < .992 ? '#e2f0f6' : '#e4f3ea'}" opacity=".6"/>`;
     d += `<line x1="${x0}" y1="${ya}" x2="${x0}" y2="${yb}" stroke="#7d8d9a" stroke-width="1.5"/><line x1="${x0}" y1="${yb}" x2="${xb}" y2="${yb}" stroke="#7d8d9a" stroke-width="1.5"/>`;
     [0, 10, 20, 30, 40].forEach(n => d += `<line x1="${x0 - 5}" y1="${yy(n)}" x2="${x0}" y2="${yy(n)}" stroke="#7d8d9a" stroke-width="1.5"/>` + (n % 20 == 0 || Hd > 300 ? T(x0 - 10, yy(n) + 5, n, { a: 'end', f: MUT }) : ''));
@@ -133,7 +133,7 @@
     return d;
   }
   function tira() {
-    let d = T(22, 18, 'Combustible real: de cada 100 núcleos, solo 4 son de uranio-235.', { w: 600 });
+    let d = T(22, 18, i18n.t("Combustible real: de cada 100 núcleos, solo 4 son de uranio-235."), { w: 600 });
     const verdes = new Set([7, 31, 58, 86]);
     for (let i = 0; i < 100; i++) d += `<circle cx="${26 + (i % 50) * 10.6}" cy="${30 + Math.floor(i / 50) * 10}" r="3.7" fill="url(#g${verdes.has(i) ? 'u' : 'g8'})"/>`;
     return d;
@@ -142,10 +142,10 @@
   /* visor: una fisión de cerca */
   function visorSVG() {
     const C = CANAL[E.canal], ra = Rn(C.a[1]), rb = Rn(C.b[1]);
-    let v = `<g id="fv-n0"><circle cx="0" cy="0" r="7" fill="url(#gne)" filter="url(#som1)"/><path d="M12 4L40 14" stroke="#bfeaff" stroke-width="2" marker-end="url(#fb)" opacity=".9"/></g>` + `<text id="fv-tn" x="22" y="72" font-size="15" fill="${CLA}">neutrón</text>`;
+    let v = i18n.t("<g id=\"fv-n0\"><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"url(#gne)\" filter=\"url(#som1)\"/><path d=\"M12 4L40 14\" stroke=\"#bfeaff\" stroke-width=\"2\" marker-end=\"url(#fb)\" opacity=\".9\"/></g><text id=\"fv-tn\" x=\"22\" y=\"72\" font-size=\"15\" fill=\"{0}\">neutrón</text>", { 0: CLA });
     v += `<circle id="fv-gl" cx="296" cy="150" r="96" fill="url(#glow)" opacity="0"/>`;
-    v += `<g id="fv-u">${nucSVG(0, 0, 92, 143, 45, 4)}</g>` + `<g id="fv-l5">` + T(122, 196, 'uranio-235', { a: 'middle', f: '#fff', w: 700 }) + T(122, 215, '92 p · 143 n', { a: 'middle', f: CLA }) + `</g><g id="fv-l6" opacity="0">` + T(122, 196, 'uranio-236', { a: 'middle', f: '#fff', w: 700 }) + T(122, 215, 'absorbe el neutrón: inestable', { a: 'middle', f: CLA }) + `</g>`;
-    v += `<g id="fv-d" opacity="0"><path d="M176 128h34" stroke="#f4c36a" stroke-width="3" marker-end="url(#fy)"/>` + T(232, 58, C.ta, { a: 'middle', f: '#fff', w: 700 }) + T(338, 250, C.tb, { a: 'middle', f: '#fff', w: 700 }) + T(388, 136, C.n + ' neutrones', { a: 'end', f: CLA }) + T(388, 155, 'nuevos', { a: 'end', f: CLA }) + `</g>`;
+    v += `<g id="fv-u">${nucSVG(0, 0, 92, 143, 45, 4)}</g>` + `<g id="fv-l5">` + T(122, 196, i18n.t("uranio-235"), { a: 'middle', f: '#fff', w: 700 }) + T(122, 215, '92 p · 143 n', { a: 'middle', f: CLA }) + `</g><g id="fv-l6" opacity="0">` + T(122, 196, i18n.t("uranio-236"), { a: 'middle', f: '#fff', w: 700 }) + T(122, 215, i18n.t("absorbe el neutrón: inestable"), { a: 'middle', f: CLA }) + `</g>`;
+    v += `<g id="fv-d" opacity="0"><path d="M176 128h34" stroke="#f4c36a" stroke-width="3" marker-end="url(#fy)"/>` + T(232, 58, C.ta, { a: 'middle', f: '#fff', w: 700 }) + T(338, 250, C.tb, { a: 'middle', f: '#fff', w: 700 }) + T(388, 136, i18n.t("{0} neutrones", { 0: C.n }), { a: 'end', f: CLA }) + T(388, 155, i18n.t("nuevos"), { a: 'end', f: CLA }) + `</g>`;
     v += `<g id="fv-a" opacity="0">${nucSVG(0, 0, C.a[0], C.a[1] - C.a[0], ra, 9)}</g><g id="fv-b" opacity="0">${nucSVG(0, 0, C.b[0], C.b[1] - C.b[0], rb, 12)}</g>`;
     for (let i = 0; i < C.n; i++) v += `<g id="fv-n${i + 1}" opacity="0"><circle cx="0" cy="0" r="7" fill="url(#gne)" filter="url(#som1)"/></g>`;
     return v;
@@ -164,58 +164,41 @@
     const der = Math.max(0, t - 2.7);
     SAL.forEach(([x, y, dx, dy], i) => { at('fv-n' + (i + 1), 'transform', `translate(${f1(lerp(200, x, s) + dx * der * .5)},${f1(lerp(140, y, s) + dy * der * .5)})`); at('fv-n' + (i + 1), 'opacity', Math.min(1, s * 3).toFixed(2)); });
   }
-  const estadoK = k => k > 1.5 ? ['se dispara', 'mal'] : k > 1.008 ? ['crece', 'sube'] : k < .992 ? ['se apaga', 'baja'] : ['estable', 'bien'];
+  const estadoK = k => k > 1.5 ? [i18n.t("se dispara"), 'mal'] : k > 1.008 ? [i18n.t('crece'), 'sube'] : k < .992 ? [i18n.t("se apaga"), 'baja'] : [i18n.t('estable'), 'bien'];
 
   MODOS.cadena = {
-    nombre: 'Reacción en cadena', curso: '4.º ESO', hc: 372, ini,
+    nombre: i18n.t("Reacción en cadena"), curso: i18n.t("4.º ESO"), hc: 372, ini,
     lee(p) { if (SIT[p.get('sit')]) situacion(p.get('sit')); if (p.get('barras') !== null && p.get('barras') !== '') { E.b = E.bAct = clamp(+p.get('barras') / 100, 0, 1); } if (p.get('agua') == '0') E.agua = false; },
     enlace: () => ({ sit: E.sit, barras: Math.round(E.b * 100), agua: E.agua ? '' : 0 }),
-    titMan: () => 'Mandos del reactor', titDia: () => 'El corazón del reactor', notaDia: () => 'modelo: solo se dibuja el uranio-235', notaCu: () => 'reparto de neutrones',
-    amplia: [{ id: 'gen', t: 'Fisiones en cada generación', x: 532, y: 428, fn: (Wd, Hd) => gGen(Wd, Hd) }],
-    barra: () => `<span class="rot">Situación</span>` + Object.keys(SIT).map(k => chip('sit:' + k, SIT[k], E.sit == k)).join('') + `<div class="ec"><span>${iso(92, 235)} + n → ${iso(56, 141)} + ${iso(36, 92)} + 3 n + energía</span></div>`,
+    titMan: () => i18n.t("Mandos del reactor"), titDia: () => i18n.t("El corazón del reactor"), notaDia: () => i18n.t("modelo: solo se dibuja el uranio-235"), notaCu: () => i18n.t("reparto de neutrones"),
+    amplia: [{ id: 'gen', t: i18n.t("Fisiones en cada generación"), x: 532, y: 428, fn: (Wd, Hd) => gGen(Wd, Hd) }],
+    barra: () => i18n.t("<span class=\"rot\">Situación</span>{0}<div class=\"ec\"><span>{1} + n → {2} + {3} + 3 n + energía</span></div>", { 0: Object.keys(SIT).map(k => chip('sit:' + k, SIT[k], E.sit == k)).join(''), 1: iso(92, 235), 2: iso(56, 141), 3: iso(36, 92) }),
     visor(el) {
-      html(el, `<svg viewBox="0 0 400 360" role="img" aria-label="Un neutrón parte un núcleo de uranio-235 en dos fragmentos y salen dos o tres neutrones">${visorSVG()}</svg><div class="vt" style="top:8px">Modelo: una fisión, de cerca</div>
-      <div class="vt oro" style="top:272px">Unos 200 MeV por fisión, casi todo en el movimiento de los fragmentos (acaba en calor), y 2 o 3 neutrones.</div>
-      <div class="vley"><span><i style="background:radial-gradient(circle at 35% 30%,#ffc9a8,#e8632c 50%,#7c2606)"></i>protón</span><span><i style="background:radial-gradient(circle at 35% 30%,#f4f8fb,#9fb2c2 50%,#3f5263)"></i>neutrón</span><span><i style="background:radial-gradient(circle at 40% 35%,#fff,#bfeaff 60%,#5aaedb)"></i>neutrón libre</span></div>`);
+      html(el, i18n.t("<svg viewBox=\"0 0 400 360\" role=\"img\" aria-label=\"Un neutrón parte un núcleo de uranio-235 en dos fragmentos y salen dos o tres neutrones\">{0}</svg><div class=\"vt\" style=\"top:8px\">Modelo: una fisión, de cerca</div>\n      <div class=\"vt oro\" style=\"top:272px\">Unos 200 MeV por fisión, casi todo en el movimiento de los fragmentos (acaba en calor), y 2 o 3 neutrones.</div>\n      <div class=\"vley\"><span><i style=\"background:radial-gradient(circle at 35% 30%,#ffc9a8,#e8632c 50%,#7c2606)\"></i>protón</span><span><i style=\"background:radial-gradient(circle at 35% 30%,#f4f8fb,#9fb2c2 50%,#3f5263)\"></i>neutrón</span><span><i style=\"background:radial-gradient(circle at 40% 35%,#fff,#bfeaff 60%,#5aaedb)\"></i>neutrón libre</span></div>", { 0: visorSVG() }));
       animaVisor();
     },
     mandos() {
       const solo = E.sit == 'solo';
-      return `<div class="fila" style="justify-content:space-between;align-items:baseline"><b>Barras de control</b><span class="mut" id="re-bt">metidas al ${Math.round(E.b * 100)} %</span></div>
-      <input type="range" data-i="barras" min="0" max="100" step="1" value="${Math.round(E.b * 100)}" ${solo ? 'disabled' : ''} aria-label="Barras de control: tanto por ciento metidas" style="--pista:linear-gradient(90deg,#e2562f,#f0c34a 50%,#9cc3ea);margin-top:4px"><div class="esc"><span>fuera</span><span>dentro del todo</span></div>
-      <div class="fila" style="margin-top:8px"><button type="button" class="btn pri f1" data-a="lanza">Lanzar un neutrón</button><button type="button" class="btn" data-a="pausa">${E.pausa ? '▶ Seguir' : '❚❚ Pausa'}</button><button type="button" class="btn" data-a="paso">Paso ▸</button></div>
-      <div class="fila" style="margin-top:8px;gap:6px"><span class="mut">Moderador</span>${chip('agua:1', 'Con agua', E.agua)}${chip('agua:0', 'Sin agua', !E.agua)}</div>
-      <div class="fila" style="margin-top:8px"><button type="button" class="btn rojo f1" data-a="scram">Parada de emergencia</button></div>`;
+      return i18n.t("<div class=\"fila\" style=\"justify-content:space-between;align-items:baseline\"><b>Barras de control</b><span class=\"mut\" id=\"re-bt\">metidas al {0} %</span></div>\n      <input type=\"range\" data-i=\"barras\" min=\"0\" max=\"100\" step=\"1\" value=\"{1}\" {2} aria-label=\"Barras de control: tanto por ciento metidas\" style=\"--pista:linear-gradient(90deg,#e2562f,#f0c34a 50%,#9cc3ea);margin-top:4px\"><div class=\"esc\"><span>fuera</span><span>dentro del todo</span></div>\n      <div class=\"fila\" style=\"margin-top:8px\"><button type=\"button\" class=\"btn pri f1\" data-a=\"lanza\">Lanzar un neutrón</button><button type=\"button\" class=\"btn\" data-a=\"pausa\">{3}</button><button type=\"button\" class=\"btn\" data-a=\"paso\">Paso ▸</button></div>\n      <div class=\"fila\" style=\"margin-top:8px;gap:6px\"><span class=\"mut\">Moderador</span>{4}{5}</div>\n      <div class=\"fila\" style=\"margin-top:8px\"><button type=\"button\" class=\"btn rojo f1\" data-a=\"scram\">Parada de emergencia</button></div>", { 0: Math.round(E.b * 100), 1: Math.round(E.b * 100), 2: solo ? 'disabled' : '', 3: E.pausa ? i18n.t("▶ Seguir") : i18n.t("❚❚ Pausa"), 4: chip('agua:1', i18n.t("Con agua"), E.agua), 5: chip('agua:0', i18n.t("Sin agua"), !E.agua) });
     },
     diag(el) {
-      if (!$('#re-cv')) { el.__s = null; el.innerHTML = `<canvas id="re-cv" aria-label="Núcleo del reactor"></canvas><div id="re-sv"></div><div class="banda" id="re-ban" style="top:40px" hidden></div>`; }
+      if (!$('#re-cv')) { el.__s = null; el.innerHTML = `<canvas id="re-cv" aria-label="${i18n.t('Núcleo del reactor')}"></canvas><div id="re-sv"></div><div class="banda" id="re-ban" style="top:40px" hidden></div>`; }
       dibuja(); pintaGraf();
     },
     cuenta() {
       const k = kAhora(), [et, ec] = estadoK(k), px = k <= .99 ? k / .99 * 140 : k <= 1.01 ? 140 + (k - .99) / .02 * 38 : 178 + Math.min(1, (k - 1.01) / .99) * 140;
-      const caja = `<div class="caja"><b>Datos para valorarla</b><br>1 g de uranio-235 da la misma energía que <b>2,8 toneladas de carbón</b>, y sin emitir CO₂ al producirla. Deja residuos que siguen siendo radiactivos miles de años.</div>`;
-      if (E.sit == 'solo') return `<div class="gran">Sin cadena</div><div class="linea" style="margin-top:4px">De la fisión salen 2 o 3 neutrones, pero con un núcleo solo no tienen a quién partir: se escapan.</div><div class="nota">Para que haya reacción en cadena hace falta mucho uranio-235 junto: así, al menos un neutrón de cada fisión encuentra otro núcleo.</div>`;
-      return `<div class="fila" style="justify-content:space-between;margin-bottom:4px"><span class="gran">k = ${nf(k, 2)}</span><span style="font-weight:700;color:var(--${ec});background:var(--${ec}bg);border-radius:6px;padding:2px 10px">${et}</span></div>
-      <svg width="318" height="34" viewBox="0 0 318 34" role="img" aria-label="k = ${nf(k, 2)}: ${et}"><rect x="0" y="6" width="140" height="12" fill="#9cc3ea"/><rect x="140" y="6" width="38" height="12" fill="#7fc79a"/><rect x="178" y="6" width="140" height="12" fill="#e9825c"/><path d="M${f1(px)} 15l7-12h-14z" fill="#14212d"/><text x="70" y="32" font-size="15" text-anchor="middle" fill="#4a5b68">se apaga</text><text x="159" y="32" font-size="15" text-anchor="middle" fill="#4a5b68">k = 1</text><text x="248" y="32" font-size="15" text-anchor="middle" fill="#4a5b68">crece</text></svg>
-      <table class="cu" style="margin-top:4px"><tr><td>Neutrones que nacen por fisión</td><td class="n">2,4</td></tr>
-      <tr><td>los absorben las barras</td><td class="n">−${nf(rodAbs(), 1)}</td></tr>
-      <tr><td>${E.agua ? 'los absorbe el resto o escapan' : 'pasan de largo: van muy rápidos'}</td><td class="n">−${nf(resto(), E.agua ? 1 : 2)}</td></tr>
-      <tr class="t"><td>Provocan otra fisión: <b>k</b></td><td class="n ${ec == 'mal' ? 'sube' : ec}">${nf(k, 1)}</td></tr></table>` + caja;
+      const caja = i18n.t("<div class=\"caja\"><b>Datos para valorarla</b><br>1 g de uranio-235 da la misma energía que <b>2,8 toneladas de carbón</b>, y sin emitir CO₂ al producirla. Deja residuos que siguen siendo radiactivos miles de años.</div>");
+      if (E.sit == 'solo') return i18n.t("<div class=\"gran\">Sin cadena</div><div class=\"linea\" style=\"margin-top:4px\">De la fisión salen 2 o 3 neutrones, pero con un núcleo solo no tienen a quién partir: se escapan.</div><div class=\"nota\">Para que haya reacción en cadena hace falta mucho uranio-235 junto: así, al menos un neutrón de cada fisión encuentra otro núcleo.</div>");
+      return i18n.t("<div class=\"fila\" style=\"justify-content:space-between;margin-bottom:4px\"><span class=\"gran\">k = {0}</span><span style=\"font-weight:700;color:var(--{1});background:var(--{2}bg);border-radius:6px;padding:2px 10px\">{3}</span></div>\n      <svg width=\"318\" height=\"34\" viewBox=\"0 0 318 34\" role=\"img\" aria-label=\"k = {4}: {5}\"><rect x=\"0\" y=\"6\" width=\"140\" height=\"12\" fill=\"#9cc3ea\"/><rect x=\"140\" y=\"6\" width=\"38\" height=\"12\" fill=\"#7fc79a\"/><rect x=\"178\" y=\"6\" width=\"140\" height=\"12\" fill=\"#e9825c\"/><path d=\"M{6} 15l7-12h-14z\" fill=\"#14212d\"/><text x=\"70\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#4a5b68\">se apaga</text><text x=\"159\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#4a5b68\">k = 1</text><text x=\"248\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" fill=\"#4a5b68\">crece</text></svg>\n      <table class=\"cu\" style=\"margin-top:4px\"><tr><td>Neutrones que nacen por fisión</td><td class=\"n\">2,4</td></tr>\n      <tr><td>los absorben las barras</td><td class=\"n\">−{7}</td></tr>\n      <tr><td>{8}</td><td class=\"n\">−{9}</td></tr>\n      <tr class=\"t\"><td>Provocan otra fisión: <b>k</b></td><td class=\"n {10}\">{11}</td></tr></table>{12}", { 0: nf(k, 2), 1: ec, 2: ec, 3: et, 4: nf(k, 2), 5: et, 6: f1(px), 7: nf(rodAbs(), 1), 8: E.agua ? i18n.t("los absorbe el resto o escapan") : i18n.t("pasan de largo: van muy rápidos"), 9: nf(resto(), E.agua ? 1 : 2), 10: ec == 'mal' ? 'sube' : ec, 11: nf(k, 1), 12: caja });
     },
     preguntas: [
-      { q: '¿Para qué sirve el agua que rodea al combustible, además de enfriar?', o: ['Frena la reacción para que no se dispare', 'Frena los neutrones para que haya más fisiones', 'Absorbe los neutrones que sobran'], ok: 1, e: 'Un neutrón lento parte el uranio-235 mucho mejor que uno rápido. El agua es el moderador: frena los neutrones. Las que absorben son las barras.', pista: 'Pulsa «Sin agua» y mira qué le pasa a k.', b: ['agua:0', 'Probar sin agua'] },
-      { q: '¿Puede una central nuclear explotar como una bomba atómica?', o: ['Sí, si se sacan todas las barras', 'No: su uranio solo tiene un 4 % de uranio-235', 'Sí, si se queda sin agua'], ok: 1, e: 'Una bomba necesita más del 90 % de uranio-235. Con un 4 % la reacción no puede crecer tan deprisa. Los accidentes graves han sido de otro tipo: el combustible se funde por falta de refrigeración.', pista: 'Mira la tira de puntos que hay debajo del reactor.' },
-      { q: 'Si el reactor se queda sin agua, ¿qué ocurre?', o: ['La reacción en cadena se dispara', 'La reacción en cadena se apaga, pero el combustible sigue caliente', 'No pasa nada: ya es seguro'], ok: 1, e: 'Sin moderador la cadena se corta. Pero los fragmentos de fisión son radiactivos y siguen dando calor mucho tiempo: por eso hay que seguir enfriando.', pista: 'Pulsa «Sin agua» y lee el aviso.', b: ['agua:0', 'Probar sin agua'] },
-      { q: '¿Qué sale por las torres grandes de una central nuclear?', o: ['Humo radiactivo', 'Vapor de agua', 'CO₂ de quemar el uranio'], ok: 1, e: 'Son torres de refrigeración: enfrían con aire el agua que se lleva el calor sobrante, y sale vapor de agua sin contacto con el combustible. El uranio no se quema: no hay combustión ni humo.', pista: 'En un reactor no hay fuego: la energía sale de las fisiones.' },
-      { q: 'El cesio-137 de los residuos tiene una semivida de 30 años. ¿Cuánto tarda en quedar la octava parte?', o: ['30 años', '90 años', '240 años'], ok: 1, e: 'Tres semividas: ½ · ½ · ½ = ⅛, y 3 · 30 = 90 años. Otros residuos tienen semividas de miles de años.', pista: 'Cada semivida deja la mitad. ¿Cuántas hacen falta para llegar a un octavo?', b: ['ir:semivida', 'Ir a Semivida'] }
+      { q: i18n.t("¿Para qué sirve el agua que rodea al combustible, además de enfriar?"), o: [i18n.t("Frena la reacción para que no se dispare"), i18n.t("Frena los neutrones para que haya más fisiones"), i18n.t("Absorbe los neutrones que sobran")], ok: 1, e: i18n.t("Un neutrón lento parte el uranio-235 mucho mejor que uno rápido. El agua es el moderador: frena los neutrones. Las que absorben son las barras."), pista: i18n.t("Pulsa «Sin agua» y mira qué le pasa a k."), b: ['agua:0', i18n.t("Probar sin agua")] },
+      { q: i18n.t("¿Puede una central nuclear explotar como una bomba atómica?"), o: [i18n.t("Sí, si se sacan todas las barras"), i18n.t("No: su uranio solo tiene un 4 % de uranio-235"), i18n.t("Sí, si se queda sin agua")], ok: 1, e: i18n.t("Una bomba necesita más del 90 % de uranio-235. Con un 4 % la reacción no puede crecer tan deprisa. Los accidentes graves han sido de otro tipo: el combustible se funde por falta de refrigeración."), pista: i18n.t("Mira la tira de puntos que hay debajo del reactor.") },
+      { q: i18n.t("Si el reactor se queda sin agua, ¿qué ocurre?"), o: [i18n.t("La reacción en cadena se dispara"), i18n.t("La reacción en cadena se apaga, pero el combustible sigue caliente"), i18n.t("No pasa nada: ya es seguro")], ok: 1, e: i18n.t("Sin moderador la cadena se corta. Pero los fragmentos de fisión son radiactivos y siguen dando calor mucho tiempo: por eso hay que seguir enfriando."), pista: i18n.t("Pulsa «Sin agua» y lee el aviso."), b: ['agua:0', i18n.t("Probar sin agua")] },
+      { q: i18n.t("¿Qué sale por las torres grandes de una central nuclear?"), o: [i18n.t("Humo radiactivo"), i18n.t("Vapor de agua"), i18n.t("CO₂ de quemar el uranio")], ok: 1, e: i18n.t("Son torres de refrigeración: enfrían con aire el agua que se lleva el calor sobrante, y sale vapor de agua sin contacto con el combustible. El uranio no se quema: no hay combustión ni humo."), pista: i18n.t("En un reactor no hay fuego: la energía sale de las fisiones.") },
+      { q: i18n.t("El cesio-137 de los residuos tiene una semivida de 30 años. ¿Cuánto tarda en quedar la octava parte?"), o: [i18n.t("30 años"), i18n.t("90 años"), i18n.t("240 años")], ok: 1, e: i18n.t("Tres semividas: ½ · ½ · ½ = ⅛, y 3 · 30 = 90 años. Otros residuos tienen semividas de miles de años."), pista: i18n.t("Cada semivida deja la mitad. ¿Cuántas hacen falta para llegar a un octavo?"), b: ['ir:semivida', i18n.t("Ir a Semivida")] }
     ],
-    ayuda: `<p>A la izquierda, <b>una fisión de cerca</b>: el uranio-235 absorbe un neutrón, el uranio-236 que se forma vibra, se deforma y se parte en dos fragmentos, y salen 2 o 3 neutrones nuevos. El neutrón no lo rompe de un golpe. En el centro, el <b>núcleo del reactor</b>: cada neutrón nuevo puede partir otro uranio, acabar en una barra de control o perderse.</p>
-    <ul><li>Las <b>barras de control</b> absorben neutrones. Mételas o sácalas y mira <b>k</b>, el número de fisiones nuevas que provoca cada fisión: con k &gt; 1 crece, con k = 1 se mantiene y con k &lt; 1 se apaga.</li>
-    <li><b>Lanzar un neutrón</b> arranca la cadena. <b>Pausa</b> y <b>Paso</b> la detienen o la avanzan una generación; en pausa, cada neutrón lleva una flecha que dice hacia dónde va.</li>
-    <li><b>Moderador</b>: el agua frena los neutrones. Sin agua, pasan de largo y la cadena se corta. Así son los reactores de agua, como los de España; otros diseños se comportan de otra manera.</li>
-    <li><b>Situación</b> prepara el reactor: arrancando, a potencia estable, parado o con un núcleo solo.</li>
-    <li>Si la potencia sube demasiado deprisa, salta la <b>parada automática</b>, como en un reactor real.</li></ul>
-    <p class="fino">Es un modelo: solo se dibujan núcleos de uranio-235 (en el combustible real son 4 de cada 100) y los que se parten se reponen para poder seguir. El reparto de neutrones (0,9 a las barras con ellas al 55 % y 0,5 al resto) es orientativo. Cada fisión da fragmentos distintos; los 200 MeV son la media contando la desintegración posterior de los fragmentos. Equivalencia con el carbón: 29,3 MJ por kilogramo.</p>`,
+    ayuda: i18n.t("<p>A la izquierda, <b>una fisión de cerca</b>: el uranio-235 absorbe un neutrón, el uranio-236 que se forma vibra, se deforma y se parte en dos fragmentos, y salen 2 o 3 neutrones nuevos. El neutrón no lo rompe de un golpe. En el centro, el <b>núcleo del reactor</b>: cada neutrón nuevo puede partir otro uranio, acabar en una barra de control o perderse.</p>\n    <ul><li>Las <b>barras de control</b> absorben neutrones. Mételas o sácalas y mira <b>k</b>, el número de fisiones nuevas que provoca cada fisión: con k &gt; 1 crece, con k = 1 se mantiene y con k &lt; 1 se apaga.</li>\n    <li><b>Lanzar un neutrón</b> arranca la cadena. <b>Pausa</b> y <b>Paso</b> la detienen o la avanzan una generación; en pausa, cada neutrón lleva una flecha que dice hacia dónde va.</li>\n    <li><b>Moderador</b>: el agua frena los neutrones. Sin agua, pasan de largo y la cadena se corta. Así son los reactores de agua, como los de España; otros diseños se comportan de otra manera.</li>\n    <li><b>Situación</b> prepara el reactor: arrancando, a potencia estable, parado o con un núcleo solo.</li>\n    <li>Si la potencia sube demasiado deprisa, salta la <b>parada automática</b>, como en un reactor real.</li></ul>\n    <p class=\"fino\">Es un modelo: solo se dibujan núcleos de uranio-235 (en el combustible real son 4 de cada 100) y los que se parten se reponen para poder seguir. El reparto de neutrones (0,9 a las barras con ellas al 55 % y 0,5 al resto) es orientativo. Cada fisión da fragmentos distintos; los 200 MeV son la media contando la desintegración posterior de los fragmentos. Equivalencia con el carbón: 29,3 MJ por kilogramo.</p>"),
     accion(a, r) {
       if (a == 'sit') { situacion(r[0]); pinta(); }
       else if (a == 'lanza') { if (E.pausa) { E.pausa = false; pinta('m'); } lanza(); }
@@ -224,7 +207,7 @@
       else if (a == 'agua') { E.agua = r[0] == '1'; if (!E.agua) neu.forEach(n => { if (n.dest == 'fisiona') { n.dest = 'pierde'; n.t.res = false; const a = Math.atan2(n.y1 - n.y0, n.x1 - n.x0); n.x1 = n.x0 + Math.cos(a) * 480; n.y1 = n.y0 + Math.sin(a) * 480; } }); pinta('mc'); sucio = true; }
       else if (a == 'scram') { E.scram = true; E.b = 1; pinta('m'); }
     },
-    entrada(k, v) { if (k == 'barras') { E.b = v / 100; if (v < 100) E.scram = false; pon('re-bt', `metidas al ${v} %`); } },
+    entrada(k, v) { if (k == 'barras') { E.b = v / 100; if (v < 100) E.scram = false; pon('re-bt', i18n.t("metidas al {0} %", { 0: v })); } },
     tick(dt, dtr) {
       if (Math.abs(E.b - E.bAct) > .001) { E.bAct += clamp(E.b - E.bAct, -dtr * (E.scram ? 2.5 : 1.2), dtr * (E.scram ? 2.5 : 1.2)); pinta('c'); sucio = true; }
       if (!E.pausa) {
