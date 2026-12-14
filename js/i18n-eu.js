@@ -1,5 +1,7 @@
 // Traducciones al euskera (se usan con ?lang=eu). Ver js/i18n.js.
 window.I18N_EU = {
+  "quitar": "kendu",
+  "poner": "jarri",
   "Piensa y comprueba": "Pentsatu eta egiaztatu",
   "Cerrar": "Itxi",
   "Modo": "Modua",

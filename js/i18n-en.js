@@ -1,5 +1,7 @@
 // Traducciones al inglés (se usan con ?lang=en). Ver js/i18n.js.
 window.I18N_EN = {
+  "quitar": "remove",
+  "poner": "add",
   "Piensa y comprueba": "Think and check",
   "Cerrar": "Close",
   "Modo": "Mode",

@@ -1,5 +1,7 @@
 // Traducciones al catalán (se usan con ?lang=ca). Ver js/i18n.js.
 window.I18N_CA = {
+  "quitar": "treure",
+  "poner": "posar",
   "Piensa y comprueba": "Pensa i comprova",
   "Cerrar": "Tanca",
   "Modo": "Mode",

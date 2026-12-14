@@ -141,7 +141,7 @@
     for (const k in LAM) {
       const L = LAM[k], on = E.lam[k], x = L.x, w = L.w, bx = x + w / 2 - L.bw / 2;
       d += on ? `<g filter="url(#som1)"><rect x="${x}" y="58" width="${w}" height="118" rx="${Math.min(3, w / 2)}" fill="url(#${L.g})" stroke="#5b6672" stroke-width=".8"/><rect x="${x + 1}" y="60" width="${Math.max(1, w * .22)}" height="114" fill="#fff" opacity=".35"/></g><rect x="${x - 5}" y="170" width="${w + 10}" height="7" rx="2" fill="#5b6672"/>` : `<rect x="${x}" y="58" width="${w}" height="118" rx="${Math.min(3, w / 2)}" fill="none" stroke="#b9c6d0" stroke-dasharray="4 4"/>`;
-      d += `<g class="toca" data-a="lam:${k}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${L.n}: ${on ? 'quitar' : 'poner'}"><rect x="${bx}" y="196" width="${L.bw}" height="32" rx="8" fill="${on ? INK : '#fff'}" stroke="${on ? INK : '#b9c6d0'}"/><text x="${bx + L.bw / 2}" y="217" font-size="15" font-weight="600" text-anchor="middle" fill="${on ? '#fff' : INK}">${L.n}</text></g>`;
+      d += `<g class="toca" data-a="lam:${k}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${L.n}: ${on ? i18n.t('quitar') : i18n.t('poner')}"><rect x="${bx}" y="196" width="${L.bw}" height="32" rx="8" fill="${on ? INK : '#fff'}" stroke="${on ? INK : '#b9c6d0'}"/><text x="${bx + L.bw / 2}" y="217" font-size="15" font-weight="600" text-anchor="middle" fill="${on ? '#fff' : INK}">${L.n}</text></g>`;
     }
     // contador
     d += `<g filter="url(#som1)"><rect x="318" y="${yc - 17}" width="52" height="34" rx="6" fill="url(#acero)"/><rect x="310" y="${yc - 10}" width="10" height="20" rx="3" fill="#2b323a"/><rect x="330" y="130" width="28" height="46" fill="#3d4852"/></g>`;
