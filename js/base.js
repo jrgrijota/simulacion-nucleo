@@ -133,7 +133,7 @@ function pinta(q = 'bvmdcp') {
   if (q.includes('c')) { html($('#cu'), m.cuenta()); pon('n-cu', m.notaCu()); }
   if (q.includes('p')) pintaPiensa();
 }
-const svgDia = (inner, W = 572, H = 608) => `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${inner}</svg>`;
+const svgDia = (inner, W = 572, H = 608) => `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${i18n.t('Diagrama')}">${inner}</svg>`;
 function pintaAmp() {
   const m = M(), g = (m.amplia || []).find(g => g.id == S.amp), el = $('#amp');
   if (!g) { S.amp = null; el.hidden = true; return; }
@@ -199,9 +199,11 @@ function accion(el, ev) {
   }
 }
 function ajusta() {
-  const mov = innerWidth <= 760, app = $('#app');
+  // clientWidth: ancho real de la pantalla del móvil (innerWidth crece con el #app de 1366 px y nunca entraba en modo móvil)
+  const iw = document.documentElement.clientWidth || innerWidth, ih = document.documentElement.clientHeight || innerHeight;
+  const mov = iw <= 760, app = $('#app');
   document.documentElement.classList.toggle('movil', mov);
-  if (mov) { window.__k = 1; app.style.transform = ''; app.style.left = ''; app.style.top = ''; document.documentElement.style.setProperty('--zv', Math.min(1, (innerWidth - 18) / 400)); }
-  else { const k = Math.min(innerWidth / 1366, innerHeight / 768); window.__k = k; app.style.transform = `scale(${k})`; app.style.left = Math.max(0, (innerWidth - 1366 * k) / 2) + 'px'; app.style.top = Math.max(0, (innerHeight - 768 * k) / 2) + 'px'; }
+  if (mov) { window.__k = 1; app.style.transform = ''; app.style.left = ''; app.style.top = ''; document.documentElement.style.setProperty('--zv', Math.min(1, (iw - 18) / 400)); }
+  else { const k = Math.min(iw / 1366, ih / 768); window.__k = k; app.style.transform = `scale(${k})`; app.style.left = Math.max(0, (iw - 1366 * k) / 2) + 'px'; app.style.top = Math.max(0, (ih - 768 * k) / 2) + 'px'; }
   if (M()) pinta('vd');
 }

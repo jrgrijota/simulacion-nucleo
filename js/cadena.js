@@ -138,7 +138,7 @@
     for (let i = 0; i < 100; i++) d += `<circle cx="${26 + (i % 50) * 10.6}" cy="${30 + Math.floor(i / 50) * 10}" r="3.7" fill="url(#g${verdes.has(i) ? 'u' : 'g8'})"/>`;
     return d;
   }
-  function pintaGraf() { const el = $('#re-sv'); if (el) html(el, `<svg width="572" height="232" viewBox="0 0 572 232" role="img">${tira()}<g transform="translate(0,50)">${gGen(572, 182)}</g></svg>`); if (S.amp) pintaAmp(); sucio = false; }
+  function pintaGraf() { const el = $('#re-sv'); if (el) html(el, `<svg width="572" height="232" viewBox="0 0 572 232" role="img" aria-label="${i18n.t('Diagrama')}">${tira()}<g transform="translate(0,50)">${gGen(572, 182)}</g></svg>`); if (S.amp) pintaAmp(); sucio = false; }
   /* visor: una fisión de cerca */
   function visorSVG() {
     const C = CANAL[E.canal], ra = Rn(C.a[1]), rb = Rn(C.b[1]);
