@@ -475,5 +475,6 @@ window.I18N_PT = {
   "{0} p + {1} n sueltos": "{0} p + {1} n soltos",
   "Más simulaciones en simulaciencia.es": "Mais simulações em simulaciencia.es",
   "átomo de {0}": "átomo de {0}",
-  "núcleo de {0}": "núcleo de {0}"
+  "núcleo de {0}": "núcleo de {0}",
+  "Diagrama": "Diagrama"
 };

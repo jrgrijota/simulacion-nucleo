@@ -156,7 +156,7 @@
     d += T(22, 250, txt, { w: 600 });
     return d;
   }
-  function pintaFranja() { const el = $('#de-str'); if (el) html(el, `<svg width="572" height="258" viewBox="0 0 572 258" role="img">${gFranja()}</svg>`); }
+  function pintaFranja() { const el = $('#de-str'); if (el) html(el, `<svg width="572" height="258" viewBox="0 0 572 258" role="img" aria-label="${i18n.t('Diagrama')}">${gFranja()}</svg>`); }
   function mueveParts(dt) {
     E.tp = (E.tp || 0) - dt; const f = E.fuente;
     if (E.tp <= 0) { E.tp = .16 + Math.random() * .22; const y = 112 + (Math.random() - .5) * 12; let fin = 318, muere = false; for (const k of ['papel', 'alu', 'plomo']) if (E.lam[k] && Math.random() >= pasa(f, k)) { fin = LAM[k].x + (f == 'g' ? LAM[k].w * Math.random() : f == 'b' ? Math.min(LAM[k].w, 4) : 0) - (f == 'a' ? 6 : 0); muere = true; break; } parts.push({ f, x: 74, y, fin, muere, o: 1, v: f == 'a' ? 130 : f == 'b' ? 260 : 340 }); }
